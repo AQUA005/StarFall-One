@@ -70,12 +70,8 @@ void drawPlayer() {
 // =============================================================
 //  MOVEMENT, SHOOTING, ENGINE TRAIL
 // =============================================================
+// keyboard: -1 = left, 0 = still, +1 = right
 float steeringInput() {
-    if (stickActive) {
-        float v = (stickX - stickBaseX) / 55.0f;
-        if (fabsf(v) < 0.08f) return 0;
-        return clampf(v, -1, 1);
-    }
     return (keyRight ? 1.0f : 0.0f) - (keyLeft ? 1.0f : 0.0f);
 }
 
@@ -106,9 +102,18 @@ void updatePlayer(float dt) {
 
     bool oc = player.ascendTimer > 0 || player.dodgeTimer > 0;
     float speed = player.speed * (player.dodgeTimer > 0 ? 1.5f : 1.0f);
-    float target = steeringInput() * speed;
-    player.vx += (target - player.vx) * fminf(1, dt * 14);
-    player.x += player.vx * dt;
+    if (stickActive) {
+        // touch: the ship slides to the finger's x position and follows it exactly
+        float targetX = stickX - fieldX;                       // screen x -> play-area x
+        float newX = player.x + (targetX - player.x) * fminf(1, dt * 22);
+        player.vx = (newX - player.x) / fmaxf(dt, 0.0001f);    // for the tilt
+        player.x = newX;
+    } else {
+        // keyboard: speed up / slow down smoothly
+        float target = steeringInput() * speed;
+        player.vx += (target - player.vx) * fminf(1, dt * 14);
+        player.x += player.vx * dt;
+    }
     if (player.x < player.radius + 6) { player.x = player.radius + 6; player.vx = 0; }
     if (player.x > fieldW - player.radius - 6) { player.x = fieldW - player.radius - 6; player.vx = 0; }
     player.tilt = clampf(player.vx / player.speed, -1, 1);

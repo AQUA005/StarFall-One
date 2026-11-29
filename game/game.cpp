@@ -441,21 +441,6 @@ void drawHUD() {
     }
 }
 
-void drawJoystick() {
-    if (!stickActive || state != ST_PLAYING) return;
-    float dx = clampf(stickX - stickBaseX, -55, 55);
-    setAlpha(0.18f);
-    drawRoundRect(stickBaseX - 75, stickBaseY - 26, 150, 52, 26, 0, WHITE, 1);
-    setAlpha(0.45f);
-    drawRoundRect(stickBaseX - 75, stickBaseY - 26, 150, 52, 26, 1.2f, WHITE, 0);
-    drawTriangle(stickBaseX - 62, stickBaseY, stickBaseX - 54, stickBaseY - 6, stickBaseX - 54, stickBaseY + 6, WHITE);
-    drawTriangle(stickBaseX + 62, stickBaseY, stickBaseX + 54, stickBaseY - 6, stickBaseX + 54, stickBaseY + 6, WHITE);
-    setAlpha(0.9f);
-    drawCircle(stickBaseX + dx, stickBaseY, 20, WHITE);
-    setAlpha(1);
-}
-
-
 void drawShowcase() {                                              // ship hovering in the menu
     float bob = sinf(gameTime * 2) * 6;
     float s = showcaseSize;
@@ -500,7 +485,6 @@ void draw() {
     beginView(fieldX, 0);
     drawHUD();
     endView();
-    drawJoystick();
 
     if (flashTimer > 0) {
         setAlpha(fminf(0.6f, flashTimer * 2));
@@ -536,7 +520,7 @@ EMSCRIPTEN_KEEPALIVE void setKey(int key, int down) {
     if (key == 3 && down) useSkillNow();
     if (key == 4 && down) useBurstNow();
 }
-// floating joystick: appears where the finger touches
+// touch: where the finger is (the ship follows its x)
 EMSCRIPTEN_KEEPALIVE void setStick(int active, float baseX, float baseY, float x) {
     stickActive = active;
     stickBaseX = baseX;

@@ -18,7 +18,7 @@ Your ship flies upward and **shoots by itself**. You steer it left and right, do
 
 | | Keyboard | Phone |
 |---|---|---|
-| Move | `A` `D` or `←` `→` | Touch anywhere and slide left or right |
+| Move | `A` `D` or `←` `→` | Touch and slide: the ship follows your finger |
 | Skill | `Q` | Round Skill button |
 | Burst | `E` | Round Burst button |
 | Pause | `Esc` | Pause button |

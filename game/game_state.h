@@ -240,7 +240,7 @@ float showcaseTX = 200, showcaseTY = 300, showcaseTSize = 1;         // where it
 // input (sent by the browser)
 bool keyLeft = false, keyRight = false;
 bool stickActive = false;
-float stickBaseX = 0, stickBaseY = 0, stickX = 0;   // floating joystick (screen pixels)
+float stickBaseX = 0, stickBaseY = 0, stickX = 0;   // touch: where the finger is (screen pixels)
 
 // =============================================================
 //  FUNCTIONS USED BEFORE THEY ARE WRITTEN (prototypes)
